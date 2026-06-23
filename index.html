@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="mr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#b91c1c" />
+    <meta name="description" content="सोलापूर जिल्ह्यातील अग्रगण्य मराठी डिजिटल न्यूज पोर्टल - ताज्या बातम्या, ब्रेकिंग न्यूज, स्थानिक घडामोडी" />
+    <meta name="keywords" content="सोलापूर बातम्या, Solapur News, मराठी न्यूज, Breaking News Solapur, पंढरपूर, अक्कलकोट" />
+    <meta name="author" content="Solapur News Network" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="सोलापूर Live 24x7 - मराठी न्यूज पोर्टल" />
+    <meta property="og:description" content="सोलापूर जिल्ह्यातील १० तालुक्यांच्या ताज्या बातम्या थेट तुमच्यापर्यंत" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="mr_IN" />
+    <meta property="og:site_name" content="सोलापूर Live" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="सोलापूर Live 24x7" />
+    <meta name="twitter:description" content="सोलापूर जिल्ह्यातील ताज्या बातम्या" />
+    
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="सोलापूर Live" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- Marathi / Devanagari Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet" />
+    
+    <title>सोलापूर Live 24x7 | मराठी न्यूज पोर्टल - ताज्या घडामोडी</title>
+    
+    <style>
+      /* Prevent FOUC */
+      body { margin: 0; background: #f8f9fa; }
+      #root { min-height: 100vh; }
+      
+      /* Custom scrollbar */
+      ::-webkit-scrollbar { width: 5px; height: 5px; }
+      ::-webkit-scrollbar-track { background: #f1f1f1; }
+      ::-webkit-scrollbar-thumb { background: #b91c1c; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: #991b1b; }
+      
+      /* Breaking news ticker animation */
+      @keyframes marquee {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+      }
+      .animate-marquee {
+        animation: marquee 30s linear infinite;
+      }
+      
+      /* Devanagari body font */
+      body {
+        font-family: 'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

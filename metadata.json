@@ -1,0 +1,6 @@
+{
+  "name": "Solapur News",
+  "description": "Premium Digital Marathi News Portal & PWA for Solapur district with dynamic news, ads, analytics, and Gemini AI translations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

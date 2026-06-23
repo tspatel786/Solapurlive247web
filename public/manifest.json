@@ -1,0 +1,21 @@
+{
+  "name": "Solapur News | सोलापूर न्यूज",
+  "short_name": "Solapur News",
+  "description": "सोलापूर जिल्ह्यातील अग्रगण्य मराठी डिजिटल न्यूज पोर्टल",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#b91c1c",
+  "orientation": "portrait-primary",
+  "lang": "mr",
+  "categories": ["news", "local"],
+  "icons": [
+    { "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable any" },
+    { "src": "/icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable any" }
+  ],
+  "shortcuts": [
+    { "name": "ताज्या बातम्या", "short_name": "Latest", "url": "/?tab=home" },
+    { "name": "ई-पेपर", "short_name": "E-Paper", "url": "/?tab=epaper" },
+    { "name": "नागरिक पत्रकार", "short_name": "Citizen", "url": "/?tab=citizen" }
+  ]
+}

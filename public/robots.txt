@@ -1,0 +1,13 @@
+# सोलापूर Live 24x7 - robots.txt
+User-agent: *
+Allow: /
+
+# Disallow admin/staff routes
+Disallow: /api/
+Disallow: /?tab=console
+
+# Sitemaps
+Sitemap: https://solapurnews.vercel.app/sitemap.xml
+
+# Crawl-delay for bots
+Crawl-delay: 5
