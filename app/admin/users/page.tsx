@@ -164,6 +164,7 @@ export default function ManageUsersPage() {
                             <>
                               {user.role !== 'ADMIN' && (
                                 <button
+                                  type="button"
                                   onClick={() => updateUserRole(user.id, 'ADMIN')}
                                   className="rounded px-2 py-1 text-xs font-semibold text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20"
                                   title="Admin बनवा"
@@ -173,6 +174,7 @@ export default function ManageUsersPage() {
                               )}
                               {user.status === 'ACTIVE' && (
                                 <button
+                                  type="button"
                                   onClick={() => deactivateUser(user.id)}
                                   className="rounded px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
                                   title="निष्क्रिय करा"

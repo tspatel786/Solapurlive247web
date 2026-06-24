@@ -5,11 +5,21 @@ import { useRouter } from 'next/navigation';
 import { Plus, Trash2, Eye, Edit3, CheckCircle, AlertCircle } from 'lucide-react';
 import { AuthGate } from '@/components/AuthGate';
 import { supabase } from '@/lib/supabaseClient';
+import { normalizeNewsFromDb, mapNewsToDbPayload } from '@/lib/normalizers';
+import { NEWS_CATEGORIES, SOLAPUR_TALUKAS } from '@/types';
 
 interface NewsItem {
   id: string;
   title_mr: string;
   title_en?: string;
+  excerpt_mr?: string;
+  excerpt_en?: string;
+  content_mr?: string;
+  content_en?: string;
+  category_id?: string;
+  taluka_id?: string;
+  featured_image_url?: string;
+  is_breaking?: boolean;
   slug: string;
   status: string;
   published_at?: string;
@@ -53,7 +63,7 @@ export default function ReporterPage() {
         .order('created_at', { ascending: false });
 
       if (error) throw error;
-      setNews(data || []);
+      setNews((data || []).map(normalizeNewsFromDb));
     } catch (err) {
       console.error('Error loading news:', err);
     } finally {
@@ -76,11 +86,13 @@ export default function ReporterPage() {
         .replace(/\s+/g, '-')
         .replace(/[^\w-]/g, '');
 
+      const payload = mapNewsToDbPayload(formData);
+
       if (editingId) {
         const { error } = await supabase
           .from('news')
           .update({
-            ...formData,
+            ...payload,
             slug,
             updated_at: new Date().toISOString(),
           })
@@ -91,10 +103,10 @@ export default function ReporterPage() {
       } else {
         const { error } = await supabase.from('news').insert([
           {
-            ...formData,
+            ...payload,
             slug,
             author_id: user.id,
-            status: 'DRAFT',
+            status: 'Draft',
           },
         ]);
 
@@ -140,7 +152,7 @@ export default function ReporterPage() {
       const { error } = await supabase
         .from('news')
         .update({
-          status: 'PENDING_REVIEW',
+          status: 'Pending',
           updated_at: new Date().toISOString(),
         })
         .eq('id', id);
@@ -185,6 +197,7 @@ export default function ReporterPage() {
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => {
                   setEditingId(null);
                   setFormData({
@@ -245,6 +258,45 @@ export default function ReporterPage() {
                   />
                 </div>
 
+                <div>
+                  <label className="block text-sm font-medium text-slate-900 dark:text-white">
+                    अंश (मराठी)
+                  </label>
+                  <textarea
+                    value={formData.excerpt_mr}
+                    onChange={(e) => setFormData({ ...formData, excerpt_mr: e.target.value })}
+                    className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder-slate-500"
+                    rows={3}
+                    placeholder="बातमीचा छोटा सारांश"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-slate-900 dark:text-white">
+                    Excerpt (English)
+                  </label>
+                  <textarea
+                    value={formData.excerpt_en}
+                    onChange={(e) => setFormData({ ...formData, excerpt_en: e.target.value })}
+                    className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder-slate-500"
+                    rows={3}
+                    placeholder="Short summary of the news"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-slate-900 dark:text-white">
+                    Content (English)
+                  </label>
+                  <textarea
+                    value={formData.content_en}
+                    onChange={(e) => setFormData({ ...formData, content_en: e.target.value })}
+                    className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 placeholder-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder-slate-500"
+                    rows={6}
+                    placeholder="Write the article in English"
+                  />
+                </div>
+
                 {/* Category */}
                 <div>
                   <label className="block text-sm font-medium text-slate-900 dark:text-white">
@@ -256,11 +308,30 @@ export default function ReporterPage() {
                     className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
                   >
                     <option value="">-- वर्ग निवडा --</option>
-                    <option value="city">शहर</option>
-                    <option value="state">राज्य</option>
-                    <option value="sports">खेळ</option>
-                    <option value="business">व्यापार</option>
-                    <option value="agriculture">कृषी</option>
+                    {NEWS_CATEGORIES.map((category) => (
+                      <option key={category.id} value={category.id}>
+                        {category.nameMr}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Taluka */}
+                <div>
+                  <label className="block text-sm font-medium text-slate-900 dark:text-white">
+                    तालुका *
+                  </label>
+                  <select
+                    value={formData.taluka_id}
+                    onChange={(e) => setFormData({ ...formData, taluka_id: e.target.value })}
+                    className="mt-2 w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+                  >
+                    <option value="">-- तालुका निवडा --</option>
+                    {SOLAPUR_TALUKAS.map((taluka) => (
+                      <option key={taluka.id} value={taluka.id}>
+                        {taluka.nameMr}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -295,12 +366,14 @@ export default function ReporterPage() {
                 {/* Actions */}
                 <div className="flex gap-3">
                   <button
+                    type="button"
                     onClick={handleSaveNews}
                     className="rounded-2xl bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700"
                   >
                     {editingId ? 'अपडेट करा' : 'ड्राफ्ट म्हणून जतन करा'}
                   </button>
                   <button
+                    type="button"
                     onClick={() => setShowForm(false)}
                     className="rounded-2xl border border-slate-300 px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
                   >
@@ -353,20 +426,21 @@ export default function ReporterPage() {
                       {item.status === 'DRAFT' && (
                         <>
                           <button
+                            type="button"
                             onClick={() => {
                               setEditingId(item.id);
                               setShowForm(true);
                               setFormData({
                                 title_mr: item.title_mr,
                                 title_en: item.title_en || '',
-                                excerpt_mr: '',
-                                excerpt_en: '',
-                                content_mr: '',
-                                content_en: '',
-                                category_id: '',
-                                taluka_id: '',
-                                featured_image_url: '',
-                                is_breaking: false,
+                                excerpt_mr: item.excerpt_mr || '',
+                                excerpt_en: item.excerpt_en || '',
+                                content_mr: item.content_mr || '',
+                                content_en: item.content_en || '',
+                                category_id: item.category_id || '',
+                                taluka_id: item.taluka_id || '',
+                                featured_image_url: item.featured_image_url || '',
+                                is_breaking: item.is_breaking ?? false,
                               });
                             }}
                             className="rounded-lg border border-brand-200 p-2 text-brand-600 transition hover:bg-brand-50 dark:border-brand-700 dark:hover:bg-brand-900/20"
@@ -375,6 +449,7 @@ export default function ReporterPage() {
                             <Edit3 className="h-5 w-5" />
                           </button>
                           <button
+                            type="button"
                             onClick={() => handleSubmitForReview(item.id)}
                             className="rounded-lg bg-blue-100 p-2 text-blue-600 transition hover:bg-blue-200 dark:bg-blue-900/20 dark:text-blue-400 dark:hover:bg-blue-900/40"
                             title="पुनरावलोकनासाठी सबमिट करा"
@@ -393,6 +468,7 @@ export default function ReporterPage() {
                       )}
                       {item.status === 'PUBLISHED' && (
                         <button
+                          type="button"
                           onClick={() => router.push(`/news/${item.slug}`)}
                           className="rounded-lg bg-green-100 p-2 text-green-600 transition hover:bg-green-200 dark:bg-green-900/20 dark:text-green-400 dark:hover:bg-green-900/40"
                           title="पहा"
@@ -401,6 +477,7 @@ export default function ReporterPage() {
                         </button>
                       )}
                       <button
+                        type="button"
                         onClick={() => handleDeleteNews(item.id)}
                         className="rounded-lg bg-red-100 p-2 text-red-600 transition hover:bg-red-200 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/40"
                         title="हटवा"

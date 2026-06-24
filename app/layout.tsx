@@ -1,6 +1,8 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Providers } from '@/components/Providers';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 
 export const metadata: Metadata = {
@@ -26,8 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="mr" suppressHydrationWarning>
       <body>
         <Providers>
-          <Navbar />
-          {children}
+          <Header />
+          <main className="min-h-[60vh]">{children}</main>
+          <Footer />
         </Providers>
       </body>
     </html>

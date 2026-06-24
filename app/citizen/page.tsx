@@ -29,6 +29,7 @@ export default function CitizenReporterPage() {
     taluka_id: '',
     location_description: '',
     image_urls: [] as string[],
+    video_url: '',
   });
 
   useEffect(() => {
@@ -68,8 +69,18 @@ export default function CitizenReporterPage() {
 
       const { error } = await supabase.from('citizen_reports').insert([
         {
-          ...formData,
+          title_mr: formData.title_mr,
+          title_en: formData.title_en,
+          description_mr: formData.description_mr,
+          description_en: formData.description_en,
           reporter_id: user.id,
+          reporter_name: formData.reporter_name,
+          reporter_email: formData.reporter_email,
+          reporter_phone: formData.reporter_phone,
+          taluka_id: formData.taluka_id,
+          location_description: formData.location_description,
+          image_urls: formData.image_urls,
+          video_url: formData.video_url,
           status: 'PENDING',
           priority: 'NORMAL',
         },
@@ -88,6 +99,7 @@ export default function CitizenReporterPage() {
         taluka_id: '',
         location_description: '',
         image_urls: [],
+        video_url: '',
       });
 
       setShowForm(false);
@@ -163,6 +175,7 @@ export default function CitizenReporterPage() {
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setShowForm(!showForm)}
                 className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
               >
@@ -284,6 +297,7 @@ export default function CitizenReporterPage() {
                 {/* Actions */}
                 <div className="flex gap-3">
                   <button
+                    type="button"
                     onClick={handleSubmitReport}
                     className="rounded-2xl bg-brand-600 px-6 py-3 font-semibold text-white transition hover:bg-brand-700"
                   >
@@ -293,6 +307,7 @@ export default function CitizenReporterPage() {
                     </span>
                   </button>
                   <button
+                    type="button"
                     onClick={() => setShowForm(false)}
                     className="rounded-2xl border border-slate-300 px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
                   >

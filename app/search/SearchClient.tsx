@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { supabase } from '@/lib/supabaseClient';
+import { normalizeNewsFromDb } from '@/lib/normalizers';
 
 interface NewsResult {
   id: string;
@@ -33,13 +34,13 @@ export default function SearchClient() {
       try {
         const { data, error } = await supabase
           .from('news')
-          .select('id, title_mr, title_en, excerpt_mr, slug, status')
-          .eq('status', 'PUBLISHED')
-          .or(`title_mr.ilike.%${q}%,title_en.ilike.%${q}%,content_mr.ilike.%${q}%`)
+          .select('id, title, title_en, short_description, slug, status, full_content')
+          .eq('status', 'Published')
+          .or(`title.ilike.%${q}%,title_en.ilike.%${q}%,full_content.ilike.%${q}%`)
           .limit(20);
 
         if (error) throw error;
-        setResults(data || []);
+        setResults((data || []).map(normalizeNewsFromDb));
       } catch (err) {
         console.error('Search error:', err);
         setResults([]);

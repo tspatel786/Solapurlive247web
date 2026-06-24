@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { CheckCircle, XCircle, Eye } from 'lucide-react';
 import { AuthGate } from '@/components/AuthGate';
 import { supabase } from '@/lib/supabaseClient';
+import { normalizeNewsFromDb } from '@/lib/normalizers';
 
 interface NewsArticle {
   id: string;
@@ -30,11 +31,11 @@ export default function ApproveNewsPage() {
       const { data, error } = await supabase
         .from('news')
         .select('*')
-        .eq('status', 'PENDING_REVIEW')
+        .eq('status', 'Pending')
         .order('created_at', { ascending: false });
 
       if (error) throw error;
-      setNews(data || []);
+      setNews((data || []).map(normalizeNewsFromDb));
     } catch (err) {
       console.error('Error loading news:', err);
     } finally {
@@ -47,7 +48,7 @@ export default function ApproveNewsPage() {
       const { error } = await supabase
         .from('news')
         .update({
-          status: 'PUBLISHED',
+          status: 'Published',
           published_at: new Date().toISOString(),
         })
         .eq('id', id);
@@ -65,7 +66,7 @@ export default function ApproveNewsPage() {
     try {
       const { error } = await supabase
         .from('news')
-        .update({ status: 'DRAFT' })
+        .update({ status: 'Draft' })
         .eq('id', id);
 
       if (error) throw error;
@@ -143,6 +144,7 @@ export default function ApproveNewsPage() {
 
                       <div className="flex gap-2">
                         <button
+                          type="button"
                           onClick={() => approveNews(article.id)}
                           className="inline-flex items-center gap-2 rounded-2xl bg-green-100 px-4 py-2 text-sm font-semibold text-green-700 transition hover:bg-green-200 dark:bg-green-900/20 dark:text-green-400 dark:hover:bg-green-900/40"
                         >
@@ -150,6 +152,7 @@ export default function ApproveNewsPage() {
                           मंजूर करा
                         </button>
                         <button
+                          type="button"
                           onClick={() => rejectNews(article.id)}
                           className="inline-flex items-center gap-2 rounded-2xl bg-red-100 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-200 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/40"
                         >
